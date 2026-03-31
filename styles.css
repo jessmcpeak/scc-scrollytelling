@@ -1,0 +1,230 @@
+/* ============================================================
+   WILDFIRE RESILIENCE SCROLLYTELLING — STYLES
+
+   Layout pattern: sticky graphic on the left, scrolling text
+   steps on the right. On mobile, graphic stacks above text.
+   ============================================================ */
+
+
+/* ----- Reset & Base ----- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2c2c2c;
+  background-color: #faf8f5;
+}
+
+
+/* ----- Typography ----- */
+
+h1, h2, h3 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+strong {
+  font-weight: 700;
+  color: #b33a1a; /* fire-accent color for emphasis */
+}
+
+em {
+  font-style: italic;
+}
+
+
+/* ----- Intro / Hero ----- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  background-color: #1a1a2e; /* dark night sky */
+  color: #faf8f5;
+}
+
+.intro__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+  max-width: 700px;
+}
+
+.intro__subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  max-width: 550px;
+  opacity: 0.85;
+  margin-bottom: 2rem;
+}
+
+.intro__scroll-cue {
+  font-size: 0.9rem;
+  opacity: 0.5;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+
+/* ----- Scrolly Section (the core layout) -----
+   Each section has a sticky graphic and scrolling steps.
+   Desktop: side-by-side (graphic left, text right).
+   Mobile: stacked (graphic on top, text below).
+   -------------------------------------------------------- */
+
+.scrolly {
+  position: relative;
+  display: flex;
+  border-top: 1px solid #e0dcd5;
+}
+
+/* Sticky graphic panel */
+.scrolly__graphic {
+  position: sticky;
+  top: 0;
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0ece4;
+}
+
+.graphic-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Placeholder text for graphics (remove once real visuals are added) */
+.graphic-placeholder {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  color: #999;
+  text-align: center;
+  border: 2px dashed #ccc;
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+/* Scrolling text column */
+.scrolly__text {
+  flex: 1;
+  padding: 0 2rem;
+}
+
+
+/* ----- Individual Steps ----- */
+
+.step {
+  /* Each step gets generous vertical spacing so it occupies
+     most of the viewport height. This gives the reader clear
+     scroll room between narrative beats. */
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  max-width: 500px;
+}
+
+.step p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* Dim steps that are not active — Scrollama adds/removes
+   the .is-active class via JavaScript. */
+.step {
+  opacity: 0.2;
+  transition: opacity 0.4s ease;
+}
+
+.step.is-active {
+  opacity: 1;
+}
+
+
+/* ----- Closing question (Section 6 final step) ----- */
+
+.closing-question {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  color: #b33a1a;
+}
+
+
+/* ----- Footer ----- */
+
+.footer {
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: #1a1a2e;
+  color: #faf8f5;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: #faf8f5;
+}
+
+
+/* ============================================================
+   RESPONSIVE: Mobile (stacked layout)
+   On narrow screens, the graphic pins above the text column
+   at a shorter height, and text scrolls below it.
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .scrolly {
+    flex-direction: column;
+  }
+
+  .scrolly__graphic {
+    /* On mobile, graphic is a shorter sticky bar at the top */
+    height: 40vh;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .scrolly__text {
+    padding: 0 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step {
+    min-height: 60vh;
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+  }
+
+  .step p {
+    font-size: 1.05rem;
+  }
+}
